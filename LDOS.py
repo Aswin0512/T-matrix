@@ -20,10 +20,10 @@ def squarehn(lattice_dim,int_strength):
             j3=j+n1y*(lattice_dim)
             j4=j+n2y*(lattice_dim)
 
-            hamiltonian[i1,j1]=hamiltonian[j1,i1]=int_strength
-            hamiltonian[i1,j2]=hamiltonian[j2,i1]=int_strength
-            hamiltonian[i1,j3]=hamiltonian[j3,i1]=int_strength
-            hamiltonian[i1,j4]=hamiltonian[j4,i1]=int_strength
+            hamiltonian[i1,j1]=hamiltonian[j1,i1]=2*int_strength
+            hamiltonian[i1,j2]=hamiltonian[j2,i1]=2*int_strength
+            hamiltonian[i1,j3]=hamiltonian[j3,i1]=2*int_strength
+            hamiltonian[i1,j4]=hamiltonian[j4,i1]=2*int_strength
 
     return hamiltonian
 def squarehnk(lattice_dim,int_strength):
@@ -48,13 +48,14 @@ def Green_o(w,eta,hamiltonian):
     return grn_o
 
 
-h=squarehnk(2,-1)
-print(h)
+h=squarehnk(30,-1)
+#print(h)
 a=squarehn(2,-1)
 print(a)
 a=np.linalg.eigvals(a)
 print(a)
-'''
+
+#'''
 E=np.linspace(-5,5,500)
 d=np.zeros(500)
 for i in range(500):
@@ -68,4 +69,4 @@ for i in range(500):
 
 plt.plot(E,d)
 plt.show()
-'''
+#'''
